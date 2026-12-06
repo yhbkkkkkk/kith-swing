@@ -13,7 +13,7 @@ PORT=3306
 FIRST_INIT=0
 
 if [ ! -x "$MYSQL_HOME/bin/mysqld" ]; then
-  echo "未找到 MySQL 程序：$MYSQL"
+  echo "未找到 MySQL 程序：$MYSQL_HOME"
   read -n 1
   exit 1
 fi

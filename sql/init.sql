@@ -36,7 +36,7 @@ CREATE TABLE buddy_post (
     joined_count  INT         DEFAULT 1 COMMENT '已加入人数',
     status        VARCHAR(10) DEFAULT 'OPEN' COMMENT 'OPEN招募中/FULL已满/CLOSED已关闭',
     version       INT         DEFAULT 0 COMMENT '乐观锁版本号',
-    created_at    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
+    created_at    TIMESTAMP   DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 申请表
@@ -47,7 +47,7 @@ CREATE TABLE applies (
     user_nickname VARCHAR(30) NOT NULL,
     message       VARCHAR(200) COMMENT '申请留言',
     status        VARCHAR(10) DEFAULT 'PENDING' COMMENT 'PENDING待处理/ACCEPTED同意/REJECTED拒绝',
-    created_at    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
+    created_at    TIMESTAMP   DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uk_post_user (post_id, user_id)
 );
 
@@ -60,7 +60,7 @@ CREATE TABLE heart_profile (
     hometown   VARCHAR(30) COMMENT '家乡',
     bio        VARCHAR(300) COMMENT '灵魂自述',
     open_flag  TINYINT     DEFAULT 1 COMMENT '1开放展示 0关闭',
-    updated_at TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
+    updated_at TIMESTAMP   DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 心动喜欢表

@@ -10,6 +10,7 @@ import javax.swing.UIManager;
  * 技术栈：JavaSE + 原生 JDBC(MySQL) + Swing 图形界面
  */
 public class Main {
+
     public static void main(String[] args) {
         try {
             // 使用系统外观，再由自定义组件统一视觉风格
