@@ -116,6 +116,7 @@ public class PublishPanel extends JPanel {
         p.setOpaque(false);
         p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
         p.add(label(text));
+        p.add(field);
         return p;
     }
 

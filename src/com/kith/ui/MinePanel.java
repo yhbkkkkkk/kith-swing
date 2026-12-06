@@ -59,7 +59,7 @@ public class MinePanel extends JPanel {
 
         myAppliesPanel.setLayout(new BoxLayout(myAppliesPanel, BoxLayout.Y_AXIS));
         myAppliesPanel.setBackground(Theme.PAPER);
-        myApplies.setBorder(BorderFactory.createEmptyBorder(16, 6, 20, 6));
+        myAppliesPanel.setBorder(BorderFactory.createEmptyBorder(16, 6, 20, 6));
 
         tabs.addTab("我发布的", myPostsPanel);
         tabs.addTab("我申请的", myAppliesPanel);
@@ -78,7 +78,7 @@ public class MinePanel extends JPanel {
         if (posts.isEmpty()) {
             myPostsPanel.add(hintLabel("你还没发布过搭子局，去「发布搭子」发一个吧"));
         }
-        for (BuddyPost post) {
+        for (BuddyPost post : posts) {
             myPostsPanel.add(postManageCard(post));
             myPostsPanel.add(Box.createVerticalStrut(12));
         }
