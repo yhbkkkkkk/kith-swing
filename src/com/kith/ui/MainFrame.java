@@ -60,7 +60,7 @@ public class MainFrame extends JFrame {
         content.add(wrapScroll(heartPanel), "HEART");
         content.setBackground(Theme.PAPER);
 
-        add(buildSidebar(), BorderLayout.CENTER);
+        add(buildSidebar(), BorderLayout.WEST);
         add(content, BorderLayout.CENTER);
 
         showCard("HALL");
@@ -143,6 +143,7 @@ public class MainFrame extends JFrame {
         NavButton btn = new NavButton(label, card);
         btn.setAlignmentX(Component.LEFT_ALIGNMENT);
         navButtons.add(btn);
+        nav.add(btn);
         nav.add(Box.createVerticalStrut(8));
     }
 

@@ -8,6 +8,7 @@ import java.awt.Font;
  * 集中管理颜色常量，界面各组件统一引用
  */
 public class Theme {
+    // 纸面与墨色
     public static final Color PAPER = new Color(0xFA, 0xF8, 0xF3);
     public static final Color INK = new Color(0x0B, 0x12, 0x10);
     public static final Color INK2 = new Color(0x3A, 0x45, 0x40);

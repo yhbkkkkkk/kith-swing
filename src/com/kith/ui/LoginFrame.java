@@ -196,8 +196,13 @@ public class LoginFrame extends JFrame {
 
     private void doRegister() {
         try {
-            User user = authService.doRegister(regNo.getText(), new String(regPwd.getPassword()), regName.getText(), regCollege.getText(), regGrade.getText(), regWechat.getText());
-            user = authService.register(regNo.getText(), new String(regPwd.getPassword()), regName.getText(), regCollege.getText(), regGrade.getText(), regWechat.getText());
+            User user = authService.register(
+                    regNo.getText(),
+                    new String(regPwd.getPassword()),
+                    regName.getText(),
+                    regCollege.getText(),
+                    regGrade.getText(),
+                    regWechat.getText());
             enterMain(user);
         } catch (Exception ex) {
             showError(ex.getMessage());

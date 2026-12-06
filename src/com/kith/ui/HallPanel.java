@@ -155,10 +155,11 @@ public class HallPanel extends JPanel {
             refresh();
         });
         chips.put(type, chip);
+        row.add(chip);
     }
 
     private void updateChipStyles() {
-        for (Map.Entry<String, KithButton> entry in chips.entrySet()) {
+        for (Map.Entry<String, KithButton> entry : chips.entrySet()) {
             boolean active = entry.getKey().equals(currentType);
             KithButton b = entry.getValue();
             b.setForeground(active ? Color.WHITE : Theme.INK2);
@@ -250,7 +251,7 @@ public class HallPanel extends JPanel {
             btn.setEnabled(false);
         } else if (myApplyMap.containsKey(post.getId())) {
             String status = myApplyMap.get(post.getId());
-            String text = "PENDING".equals(status) ? "已申请·待回复" : (("ACCEPTED".equals(status)) ? "已同意" : "已拒绝");
+            String text = "PENDING".equals(status) ? "已申请·待回复" : ("ACCEPTED".equals(status) ? "已同意" : "已拒绝");
             btn = KithButton.ghost(text);
             btn.setEnabled(false);
         } else {
