@@ -10,7 +10,7 @@ public class BuddyPost {
     private String title;
     private String type;
     private String location;
-    private meet_time;
+    private String meetTime;
     private String content;
     private int needCount;
     private int joinedCount;
@@ -75,11 +75,11 @@ public class BuddyPost {
     }
 
     public String getMeetTime() {
-        return meet_time;
+        return meetTime;
     }
 
-    public void setMeetTime(String meet_time) {
-        this.meet_time = meet_time;
+    public void setMeetTime(String meetTime) {
+        this.meetTime = meetTime;
     }
 
     public String getContent() {
@@ -103,7 +103,7 @@ public class BuddyPost {
     }
 
     public void setJoinedCount(int joinedCount) {
-        this.joined = joinedCount;
+        this.joinedCount = joinedCount;
     }
 
     public String getStatus() {

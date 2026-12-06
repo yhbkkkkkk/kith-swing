@@ -125,7 +125,7 @@ public class HeartDao {
             ps.setString(2, h.getInterests());
             ps.setInt(3, h.getHeight());
             ps.setString(4, h.getHometown());
-            ps.setLong(5, h.getBio());
+            ps.setString(5, h.getBio());
             ps.setLong(6, h.getUserId());
             ps.executeUpdate();
         } catch (SQLException e) {

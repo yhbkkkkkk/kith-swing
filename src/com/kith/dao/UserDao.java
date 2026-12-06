@@ -65,7 +65,7 @@ public class UserDao {
             rs = ps.executeQuery();
             return rs.next() ? mapRow(rs) : null;
         } catch (SQLException e) {
-            throw new RuntimeException("查询用户失败", e);
+            throw new RuntimeException("查询用户失败：" + e.getMessage(), e);
         } finally {
             DBUtil.close(rs, ps, conn);
         }
@@ -80,13 +80,14 @@ public class UserDao {
         ResultSet keys = null;
         try {
             conn = DBUtil.getConnection();
-            ps = conn.prepareStatement(sql);
+            ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, user.getStudentNo());
             ps.setString(2, user.getPassword());
             ps.setString(3, user.getNickname());
             ps.setString(4, user.getCollege());
             ps.setString(5, user.getGrade());
             ps.setString(6, user.getMajor());
+            ps.setString(7, user.getWechat());
             ps.executeUpdate();
             keys = ps.getGeneratedKeys();
             if (keys.next()) {
@@ -121,9 +122,10 @@ public class UserDao {
     /** 全部用户，后台/管理用 */
     public List<User> findAll() {
         String sql = "SELECT * FROM users ORDER BY id";
-        List<com.kith.model.User> list = new ArrayList<>();
+        List<User> list = new ArrayList<>();
         Connection conn = null;
         PreparedStatement ps = null;
+        ResultSet rs = null;
         try {
             conn = DBUtil.getConnection();
             ps = conn.prepareStatement(sql);

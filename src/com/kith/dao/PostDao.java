@@ -100,6 +100,7 @@ public class PostDao {
         try {
             conn = DBUtil.getConnection();
             ps = conn.prepareStatement(sql);
+            ps.setLong(1, ownerId);
             rs = ps.executeQuery();
             List<BuddyPost> list = new ArrayList<>();
             while (rs.next()) {
@@ -166,7 +167,7 @@ public class PostDao {
             ps = conn.prepareStatement(sql);
             ps.setLong(1, postId);
             ps.setInt(2, version);
-            ps.executeUpdate();
+            return ps.executeUpdate() == 1;
         } finally {
             DBUtil.close(ps);
         }
@@ -223,6 +224,7 @@ public class PostDao {
         try {
             conn = DBUtil.getConnection();
             ps = conn.prepareStatement(sql);
+            ps.setString(1, status);
             rs = ps.executeQuery();
             return rs.next() ? rs.getInt(1) : 0;
         } catch (SQLException e) {

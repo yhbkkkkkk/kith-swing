@@ -24,7 +24,7 @@ public class User {
         this.id = id;
         this.studentNo = studentNo;
         this.nickname = nickname;
-        this.college = grade;
+        this.college = college;
         this.grade = grade;
         this.role = role;
         this.creditScore = creditScore;
@@ -91,11 +91,11 @@ public class User {
         this.major = major;
     }
 
-    public String getRole() {
+    public int getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(int role) {
         this.role = role;
     }
 
